@@ -83,3 +83,13 @@ class WorksheetTests(unittest.TestCase):
             page=self.client.get('/')
         self.assertIn('https://sdgs-attendance-record-prd.vercel.app/dashboard',page.text)
         self.assertEqual(page.text.count('class="station"'),8)
+
+    def test_long_saved_answers_keep_multiline_content_in_responsive_fields(self):
+        text='森林的觀察與人的痕跡。'*100+'\n第二行觀察'
+        answers={**self.answers,'q1_1':text,'q3_3':'森林自己來的','q3_4':'植物辨識觀察。'*100}
+        self.assertEqual(self.client.post('/api/responses',json={'answers':answers}).status_code,200)
+        page=self.client.get('/')
+        self.assertIn('<textarea data-grow id="q1_1"',page.text)
+        self.assertIn('<textarea data-grow id="wild-name"',page.text)
+        self.assertIn(text,page.text)
+        self.assertEqual(json.loads(execute('SELECT answers FROM worksheet_responses')[0][0]),answers)

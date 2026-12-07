@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-TW">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>第 13 堂學習單｜佛光永續學院</title><link rel="stylesheet" href="/static/style.css?v=20261207"></head>
+<title>第 13 堂學習單｜佛光永續學院</title><link rel="stylesheet" href="/static/style.css?v=20261207_rwd"></head>
 <body>
 <header class="top"><a href="{{ attendance_origin }}/dashboard">← 返回課程登錄</a><span>🌿 佛光永續學院</span></header>
 <main>
@@ -16,13 +16,13 @@
  <section class="station" aria-labelledby="station-{{ n }}"><span class="step">第 {{ n }} 段</span><h2 id="station-{{ n }}">{{ title }}</h2><p class="prompt">{{ prompt }}</p>
  {% for j in [1,2] %}{% set key='q'~n~'_'~j %}
  <label for="{{ key }}">問題 {{ n }}-{{ j }}｜{% if n==8 %}{{ '我的答案是什麼？' if j==1 else '今天的六感，最後在您心裡變成了什麼？' }}{% else %}{{ '人的痕跡' if j==1 else '森林的回應' }}{% endif %}</label>
- {% if n==8 %}<textarea id="{{ key }}" name="{{ key }}" rows="3" maxlength="2000" required placeholder="{{ '請輸入您的想法與答案…' if j==1 else '請用一句話寫下您的感受…' }}">{{ answers.get(key,'') }}</textarea>
- {% else %}<input id="{{ key }}" name="{{ key }}" maxlength="2000" required placeholder="請輸入一個詞…" value="{{ answers.get(key,'') }}">{% endif %}
+ {% if n==8 %}<textarea data-grow id="{{ key }}" name="{{ key }}" rows="3" maxlength="2000" required placeholder="{{ '請輸入您的想法與答案…' if j==1 else '請用一句話寫下您的感受…' }}">{{ answers.get(key,'') }}</textarea>
+ {% else %}<textarea data-grow id="{{ key }}" name="{{ key }}" rows="2" maxlength="2000" required placeholder="請輸入一個詞或您的觀察…">{{ answers.get(key,'') }}</textarea>{% endif %}
  {% endfor %}
  {% if n==3 %}
  <fieldset><legend>問題 3-3｜您找到的小樹是？</legend><div class="choices">{% for option in ['人種的','森林自己來的'] %}<label><input type="radio" name="q3_3" value="{{ option }}" required {% if answers.get('q3_3')==option %}checked{% endif %}>{{ option }}</label>{% endfor %}</div></fieldset>
  <fieldset id="planted" hidden disabled><legend>問題 3-4｜它叫什麼？（可以複選）</legend><div class="choices plants">{% for plant in plants %}<label><input type="checkbox" name="q3_plants" value="{{ plant }}" {% if answers.get('q3_3')=='人種的' and plant in answers.get('q3_4',[]) %}checked{% endif %}>{{ '%02d'|format(loop.index) }}. {{ plant }}</label>{% endfor %}</div></fieldset>
- <div id="wild" hidden><label for="wild-name">問題 3-4｜它叫什麼？</label><input id="wild-name" name="q3_wild" maxlength="2000" disabled placeholder="請輸入植物名稱…" value="{{ answers.get('q3_4','') if answers.get('q3_3')=='森林自己來的' else '' }}"></div>
+ <div id="wild" hidden><label for="wild-name">問題 3-4｜它叫什麼？</label><textarea data-grow id="wild-name" name="q3_wild" rows="2" maxlength="2000" disabled placeholder="請輸入植物名稱…">{{ answers.get('q3_4','') if answers.get('q3_3')=='森林自己來的' else '' }}</textarea></div>
  {% endif %}
  {% if n in [3,5] %}<p class="hint">💡 輔助工具與提示：可使用 iNaturalist / PictureThis / Google 智慧鏡頭辨識。</p>{% endif %}
  {% if n in [4,7] %}<fieldset><legend>問題 {{ n }}-3｜{{ '我處理了幾株？' if n==4 else '這裡我處理了幾株？' }}</legend><div class="choices">{% for option in counts %}<label><input type="radio" name="q{{ n }}_3" value="{{ option }}" required {% if answers.get('q'~n~'_3')==option %}checked{% endif %}>{{ option }}</label>{% endfor %}</div></fieldset>{% endif %}
@@ -30,4 +30,4 @@
  </section>{% endfor %}
  <p id="status" role="status" aria-live="polite"></p><div class="actions"><button type="submit" id="submit">確認送出</button><button type="button" id="clear" class="secondary">清除重填</button></div>
  </form><footer>🌱 留下今天的觀察，讓每一步都成為永續的行動。</footer>
-</main><script src="/static/form.js?v=20261207"></script></body></html>
+</main><script src="/static/form.js?v=20261207_rwd"></script></body></html>

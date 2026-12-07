@@ -1,10 +1,19 @@
 const form=document.getElementById('worksheet'),statusText=document.getElementById('status'),submitButton=document.getElementById('submit');
+function fitAnswer(input){
+ if(!input.offsetParent)return;
+ input.style.height='auto';
+ input.style.height=(input.scrollHeight+input.offsetHeight-input.clientHeight)+'px';
+}
+function fitAnswers(){form.querySelectorAll('textarea[data-grow]').forEach(fitAnswer);}
+form.addEventListener('input',event=>{if(event.target.matches('textarea[data-grow]'))fitAnswer(event.target);});
+window.addEventListener('resize',fitAnswers);
 function togglePlant(){
  const planted=form.querySelector('[name=q3_3]:checked')?.value==='人種的';
  const wild=form.querySelector('[name=q3_3]:checked')?.value==='森林自己來的';
  document.getElementById('planted').hidden=!planted;document.getElementById('planted').disabled=!planted;
  document.getElementById('wild').hidden=!wild;
  const input=document.getElementById('wild-name');input.disabled=!wild;input.required=wild;
+ fitAnswers();
 }
 form.addEventListener('change',event=>{if(event.target.name==='q3_3')togglePlant();});
 togglePlant();
