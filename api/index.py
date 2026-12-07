@@ -65,7 +65,8 @@ def home(request: Request):
         raise HTTPException(503, '學習單暫時無法讀取，請稍後重新整理')
     return templates.TemplateResponse(request=request, name='index.html', context={
         'user': user, 'sections': SECTIONS, 'plants': PLANTS, 'animals': ANIMALS, 'counts': COUNTS,
-        'saved': saved, 'answers': saved['answers']})
+        'saved': saved, 'answers': saved['answers'],
+        'attendance_origin': os.getenv('ATTENDANCE_ORIGIN', 'https://sdgs-attendance-record.vercel.app').rstrip('/')})
 
 
 class Submission(BaseModel):

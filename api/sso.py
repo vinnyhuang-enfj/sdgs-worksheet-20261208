@@ -5,6 +5,7 @@ import json
 import secrets
 import re
 import time
+import os
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -13,8 +14,8 @@ from fastapi import HTTPException, Request
 from fastapi.responses import RedirectResponse
 from starlette.concurrency import run_in_threadpool
 
-ORIGIN = "https://sdgs-action-platform.vercel.app"
-CALLBACK = "https://sdgs-worksheet-20261208.vercel.app/auth/sso/callback"
+ORIGIN = os.getenv("PLATFORM_ORIGIN", "https://sdgs-action-platform.vercel.app").rstrip("/")
+CALLBACK = os.getenv("WORKSHEET_ORIGIN", "https://sdgs-worksheet-20261208.vercel.app").rstrip("/") + "/auth/sso/callback"
 
 
 def platform_request(path, token=None, payload=None):

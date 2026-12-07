@@ -77,3 +77,9 @@ class WorksheetTests(unittest.TestCase):
         self.assertEqual(response.status_code,302)
         self.assertIn('HttpOnly',response.headers['set-cookie'])
         self.assertEqual(response.headers['location'],'/')
+
+    def test_same_form_uses_environment_specific_prd_backlink(self):
+        with patch.dict(os.environ,{'ATTENDANCE_ORIGIN':'https://sdgs-attendance-record-prd.vercel.app'}):
+            page=self.client.get('/')
+        self.assertIn('https://sdgs-attendance-record-prd.vercel.app/dashboard',page.text)
+        self.assertEqual(page.text.count('class="station"'),8)
