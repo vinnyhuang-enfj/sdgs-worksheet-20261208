@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-TW">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 13 堂學習單｜佛光永續學院</title><link rel="stylesheet" href="/static/style.css?v=20261207"></head>
+<body>
+<header class="top"><a href="https://sdgs-attendance-record.vercel.app/dashboard">← 返回課程登錄</a><span>🌿 佛光永續學院</span></header>
+<main>
+ <section class="hero"><span class="eyebrow">走進森林・用六感留下觀察</span><h1>第 13 堂 學習單</h1>
+ <h2>森林復育實地參訪（二）：自然療癒與健康一體驗</h2>
+ <p>📅 2026/12/08　🕒 13:30–16:30</p><p>📍 花蓮玉里神社段林</p></section>
+ <section class="identity" aria-label="登入學員資料"><div><small>學員姓名</small><strong>{{ user.name }}</strong></div><div><small>所屬分會／分團／童軍團</small><strong>{{ user.unit_name or '尚未提供所屬單位' }}</strong></div></section>
+ <p class="intro">沿著參訪路線，記下人的痕跡與森林的回應。請完成各段題目後送出。</p>
+ {% if saved.updated_at %}<p class="saved">✓ 上次儲存：{{ saved.updated_at }}。您可以修改內容後再次送出。</p>{% endif %}
+ <form id="worksheet">
+ {% for title, prompt in sections %}{% set n=loop.index %}
+ <section class="station" aria-labelledby="station-{{ n }}"><span class="step">第 {{ n }} 段</span><h2 id="station-{{ n }}">{{ title }}</h2><p class="prompt">{{ prompt }}</p>
+ {% for j in [1,2] %}{% set key='q'~n~'_'~j %}
+ <label for="{{ key }}">問題 {{ n }}-{{ j }}｜{% if n==8 %}{{ '我的答案是什麼？' if j==1 else '今天的六感，最後在您心裡變成了什麼？' }}{% else %}{{ '人的痕跡' if j==1 else '森林的回應' }}{% endif %}</label>
+ {% if n==8 %}<textarea id="{{ key }}" name="{{ key }}" rows="3" maxlength="2000" required placeholder="{{ '請輸入您的想法與答案…' if j==1 else '請用一句話寫下您的感受…' }}">{{ answers.get(key,'') }}</textarea>
+ {% else %}<input id="{{ key }}" name="{{ key }}" maxlength="2000" required placeholder="請輸入一個詞…" value="{{ answers.get(key,'') }}">{% endif %}
+ {% endfor %}
+ {% if n==3 %}
+ <fieldset><legend>問題 3-3｜您找到的小樹是？</legend><div class="choices">{% for option in ['人種的','森林自己來的'] %}<label><input type="radio" name="q3_3" value="{{ option }}" required {% if answers.get('q3_3')==option %}checked{% endif %}>{{ option }}</label>{% endfor %}</div></fieldset>
+ <fieldset id="planted" hidden disabled><legend>問題 3-4｜它叫什麼？（可以複選）</legend><div class="choices plants">{% for plant in plants %}<label><input type="checkbox" name="q3_plants" value="{{ plant }}" {% if answers.get('q3_3')=='人種的' and plant in answers.get('q3_4',[]) %}checked{% endif %}>{{ '%02d'|format(loop.index) }}. {{ plant }}</label>{% endfor %}</div></fieldset>
+ <div id="wild" hidden><label for="wild-name">問題 3-4｜它叫什麼？</label><input id="wild-name" name="q3_wild" maxlength="2000" disabled placeholder="請輸入植物名稱…" value="{{ answers.get('q3_4','') if answers.get('q3_3')=='森林自己來的' else '' }}"></div>
+ {% endif %}
+ {% if n in [3,5] %}<p class="hint">💡 輔助工具與提示：可使用 iNaturalist / PictureThis / Google 智慧鏡頭辨識。</p>{% endif %}
+ {% if n in [4,7] %}<fieldset><legend>問題 {{ n }}-3｜{{ '我處理了幾株？' if n==4 else '這裡我處理了幾株？' }}</legend><div class="choices">{% for option in counts %}<label><input type="radio" name="q{{ n }}_3" value="{{ option }}" required {% if answers.get('q'~n~'_3')==option %}checked{% endif %}>{{ option }}</label>{% endfor %}</div></fieldset>{% endif %}
+ {% if n==6 %}<fieldset><legend>問題 6-3｜您猜相機拍到誰？（可以複選）</legend><div class="choices">{% for option in animals %}<label><input type="checkbox" name="q6_3" value="{{ option }}" {% if option in answers.get('q6_3',[]) %}checked{% endif %}>{{ option }}</label>{% endfor %}</div></fieldset>{% endif %}
+ </section>{% endfor %}
+ <p id="status" role="status" aria-live="polite"></p><div class="actions"><button type="submit" id="submit">確認送出</button><button type="button" id="clear" class="secondary">清除重填</button></div>
+ </form><footer>🌱 留下今天的觀察，讓每一步都成為永續的行動。</footer>
+</main><script src="/static/form.js?v=20261207"></script></body></html>
