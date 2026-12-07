@@ -12,6 +12,7 @@ from pydantic import BaseModel, ConfigDict
 from api.content import SECTIONS, PLANTS, ANIMALS, COUNTS
 from api.sso import install_sso, platform_request
 from api.storage import execute
+from api.admin import install_admin
 
 ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / '.env')
@@ -126,4 +127,5 @@ def health():
         return JSONResponse(status_code=503, content={'status': 'unavailable'})
 
 
+install_admin(app)
 install_sso(app, SECRET, bool(os.getenv('VERCEL')))
